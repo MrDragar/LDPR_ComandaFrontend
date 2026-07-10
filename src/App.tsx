@@ -8,6 +8,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { Layout } from './components/Layout';
 import Feed from './pages/Feed';
+import Home from './pages/Home';
 import Candidates from './pages/Candidates';
 import CandidateDetail from './pages/CandidateDetail';
 import Profile from './pages/Profile';
@@ -17,24 +18,28 @@ import CreateCandidate from './pages/CreateCandidate';
 import CabinetAvailable from './pages/CabinetAvailable';
 import CabinetInProgress from './pages/CabinetInProgress';
 import CabinetQuestions from './pages/CabinetQuestions';
+import Battle from './pages/Battle';
 import { CONFIG } from './config';
 import { DebugSelector } from './components/DebugSelector';
+import { hasRealPlatform } from './utils/authData';
 
 function RoleRouter() {
   const { user } = useAuth();
   if (!user) return null;
-  const isCoordinator = user.role === 'Координатор РО' || user.role === 'Сотрудник ЦА';
-  const isCandidate = user.role === 'Кандидат';
-  if (isCoordinator) return <Navigate to="/moderation" replace />;
-  if (isCandidate) return <Navigate to="/cabinet/available" replace />;
-  return <Feed />;
+  return <Home />;
 }
 
 export default function App() {
   const [showDebug, setShowDebug] = useState(false);
 
   useEffect(() => {
-    if (CONFIG.debug && !localStorage.getItem('debug_selected') && !new URLSearchParams(window.location.search).has('user_id')) {
+    // Only show debug selector if debug is enabled, user hasn't selected yet,
+    // and we aren't explicitly testing a user_id via URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const hasExplicitUserId = urlParams.has('user_id');
+    const hasSelectedDebug = !!localStorage.getItem('debug_selected');
+    
+    if (CONFIG.debug && !hasSelectedDebug && !hasExplicitUserId) {
       setShowDebug(true);
     }
   }, []);
@@ -58,6 +63,7 @@ export default function App() {
           <Route path="/" element={<Layout />}>
             <Route index element={<RoleRouter />} />
             <Route path="feed" element={<Feed />} />
+            <Route path="battle" element={<Battle />} />
             <Route path="candidates" element={<Candidates />} />
             <Route path="candidates/:id" element={<CandidateDetail />} />
             <Route path="candidates/create" element={<CreateCandidate />} />

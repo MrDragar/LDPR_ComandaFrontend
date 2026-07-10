@@ -22,7 +22,7 @@ export function PetitionModal({ petition, isOpen, onClose }: PetitionModalProps)
         method: 'POST'
       });
       
-      const text = `Поддержите петицию: "${petition.title}"\n\nTelegram: ${res.share_url_tg}\nВКонтакте: ${res.share_url_vk}\nДругие: ${res.share_url_max}`;
+      const text = `Поддержите петицию: "${petition.title}"\n\nTelegram: ${res.share_url_tg}\nВКонтакте: ${res.share_url_vk}\nМакс: ${res.share_url_max}`;
       
       if (navigator.share) {
         try {
@@ -122,9 +122,9 @@ export function PetitionModal({ petition, isOpen, onClose }: PetitionModalProps)
                   <span className="font-semibold text-gray-700 block mb-1">Результат:</span>
                   <p className="text-gray-700 whitespace-pre-wrap">{petition.candidate_result}</p>
                   
-                  {petition.result_image_url && (
+                  {petition.candidate_result_image && (
                     <div className="mt-3 rounded-xl overflow-hidden border border-gray-200">
-                      <img src={petition.result_image_url} alt="Фото результата" className="w-full h-auto max-h-[300px] object-cover" />
+                      <img src={petition.candidate_result_image} alt="Фото результата" className="w-full h-auto max-h-[300px] object-cover" />
                     </div>
                   )}
                 </div>

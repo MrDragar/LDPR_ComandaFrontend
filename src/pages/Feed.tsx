@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { apiCall } from '../api/client';
 import { Petition } from '../types';
-import { SwipeCard } from '../components/SwipeCard';
+import { SwipeCard, SwipeCardHandle } from '../components/SwipeCard';
 import { CheckCircle, XCircle, Inbox } from 'lucide-react';
 import { PetitionModal } from '../components/PetitionModal';
 
@@ -9,6 +9,8 @@ export default function Feed() {
   const [petitions, setPetitions] = useState<Petition[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedPetition, setSelectedPetition] = useState<Petition | null>(null);
+  
+  const topCardRef = useRef<SwipeCardHandle>(null);
 
   const fetchFeed = async () => {
     try {
@@ -31,7 +33,6 @@ export default function Feed() {
   const handleSwipe = async (direction: 'left' | 'right', id: number) => {
     // Optimistically remove from list
     setPetitions((prev) => prev.filter((p) => p.id !== id));
-
     try {
       if (direction === 'right') {
         await apiCall(`/petitions/${id}/support`, { method: 'POST' });
@@ -68,42 +69,57 @@ export default function Feed() {
   }
 
   return (
-    <div className="h-full w-full flex flex-col p-4 relative overflow-hidden">
-      <div className="text-center mb-4 pt-2">
+    <div className="h-full w-full flex flex-col p-4 relative overflow-hidden bg-gray-50">
+      <div className="text-center mb-4 pt-2 shrink-0">
         <h1 className="text-xl font-bold text-gray-900">Лента петиций</h1>
-        <p className="text-xs text-gray-500">Свайпай вправо, чтобы поддержать</p>
+        <p className="text-xs text-gray-500">Свайпай или используй кнопки ниже</p>
       </div>
       
-      <div className="relative flex-1 w-full max-w-sm mx-auto">
+      <div className="relative flex-1 w-full max-w-sm mx-auto mb-4">
         {/* Render bottom up so the first element is on top */}
-        {[...petitions].reverse().map((petition, index) => (
-          <SwipeCard
-            key={petition.id}
-            petition={petition}
-            onSwipe={handleSwipe}
-            onTitleClick={setSelectedPetition}
-            style={{ zIndex: index }}
-          />
-        ))}
+        {[...petitions].reverse().map((petition, index) => {
+          const isTop = index === petitions.length - 1;
+          return (
+            <SwipeCard
+              key={petition.id}
+              ref={isTop ? topCardRef : undefined}
+              petition={petition}
+              onSwipe={handleSwipe}
+              onTitleClick={setSelectedPetition}
+              style={{ zIndex: index }}
+            />
+          );
+        })}
       </div>
 
-      <div className="flex justify-center gap-6 mt-6 pb-4">
-        <button 
-          onClick={() => {
-            if(petitions.length > 0) handleSwipe('left', petitions[0].id);
-          }}
-          className="w-16 h-16 bg-white rounded-full shadow-lg flex items-center justify-center text-red-500 active:scale-95 transition-transform"
-        >
-          <XCircle size={32} />
-        </button>
-        <button 
-          onClick={() => {
-            if(petitions.length > 0) handleSwipe('right', petitions[0].id);
-          }}
-          className="w-16 h-16 bg-white rounded-full shadow-lg flex items-center justify-center text-green-500 active:scale-95 transition-transform"
-        >
-          <CheckCircle size={32} />
-        </button>
+      <div className="flex justify-center gap-12 pb-4 shrink-0">
+        <div className="flex flex-col items-center gap-2">
+          <button 
+            onClick={() => {
+              if (petitions.length > 0) {
+                topCardRef.current?.swipeLeft();
+              }
+            }}
+            className="w-16 h-16 bg-white rounded-full shadow-lg flex items-center justify-center text-red-500 active:scale-95 transition-transform"
+          >
+            <XCircle size={32} />
+          </button>
+          <span className="text-xs font-bold text-gray-500 uppercase tracking-wide">Пропустить</span>
+        </div>
+        
+        <div className="flex flex-col items-center gap-2">
+          <button 
+            onClick={() => {
+              if (petitions.length > 0) {
+                topCardRef.current?.swipeRight();
+              }
+            }}
+            className="w-16 h-16 bg-white rounded-full shadow-lg flex items-center justify-center text-green-500 active:scale-95 transition-transform"
+          >
+            <CheckCircle size={32} />
+          </button>
+          <span className="text-xs font-bold text-gray-500 uppercase tracking-wide">Поддержать</span>
+        </div>
       </div>
 
       <PetitionModal

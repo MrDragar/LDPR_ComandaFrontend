@@ -16,25 +16,20 @@ export function BottomNav() {
       <nav className="flex items-center justify-around h-16">
         {isCoordinator && (
           <>
-            <NavItem to="/moderation" icon={<ShieldCheck className="w-6 h-6" />} label="Модерация" />
-            <NavItem to="/candidates" icon={<Users className="w-6 h-6" />} label="Кандидаты" />
-            <NavItem to="/create" icon={<PlusCircle className="w-6 h-6" />} label="Создать" />
+            <NavItem to="/" icon={<Home className="w-6 h-6" />} label="Главная" />
             <NavItem to="/profile" icon={<User className="w-6 h-6" />} label="Профиль" />
           </>
         )}
         {isCandidate && (
           <>
-            <NavItem to="/cabinet/available" icon={<Home className="w-6 h-6" />} label="Новые" />
-            <NavItem to="/cabinet/in_progress" icon={<ListTodo className="w-6 h-6" />} label="В работе" />
-            <NavItem to="/cabinet/questions" icon={<MessageCircle className="w-6 h-6" />} label="Вопросы" />
+            <NavItem to="/" icon={<Home className="w-6 h-6" />} label="Главная" />
             <NavItem to="/profile" icon={<User className="w-6 h-6" />} label="Профиль" />
           </>
         )}
         {!isCoordinator && !isCandidate && (
           <>
-            <NavItem to="/" icon={<Home className="w-6 h-6" />} label="Петиции" />
+            <NavItem to="/" icon={<Home className="w-6 h-6" />} label="Главная" />
             <NavItem to="/candidates" icon={<Users className="w-6 h-6" />} label="Кандидаты" />
-            <NavItem to="/create" icon={<PlusCircle className="w-6 h-6" />} label="Создать" />
             <NavItem to="/profile" icon={<User className="w-6 h-6" />} label="Профиль" />
           </>
         )}

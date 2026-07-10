@@ -15,7 +15,7 @@ export interface Petition {
   candidate_name: string | null;
   candidate_progress: string | null;
   candidate_result: string | null;
-  result_image_url?: string | null;
+  candidate_result_image?: string | null;
   reject_reason?: string | null;
   is_supported_by_me: boolean;
   created_at: string;
@@ -23,6 +23,8 @@ export interface Petition {
 
 export interface Candidate {
   id: number;
+  user_id?: number;
+  source?: string;
   fio: string;
   region: string;
   photo_url: string | null;

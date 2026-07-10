@@ -1,3 +1,4 @@
+import React from "react";
 import { useState, useEffect, useRef } from 'react';
 import { Camera, Image as ImageIcon, X } from 'lucide-react';
 import { apiCall } from '../api/client';

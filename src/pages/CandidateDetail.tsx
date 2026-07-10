@@ -86,7 +86,6 @@ export default function CandidateDetail() {
             <MapPin size={14} />
             <span>{candidate.region}</span>
           </div>
-
           <div className="flex gap-4 w-full pt-4 border-t border-gray-100">
             <div className="flex-1">
               <div className="text-2xl font-bold text-blue-600">
@@ -102,6 +101,12 @@ export default function CandidateDetail() {
               <div className="text-xs text-gray-500 uppercase font-medium">Решено</div>
             </div>
           </div>
+          <button 
+             onClick={() => document.getElementById('question-form')?.scrollIntoView({ behavior: 'smooth' })}
+             className="mt-6 w-full bg-blue-50 text-blue-600 hover:bg-blue-100 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center transition-colors"
+          >
+             Задать вопрос
+          </button>
         </div>
 
         {/* Bio & Topics */}
@@ -126,7 +131,7 @@ export default function CandidateDetail() {
         )}
 
         {/* Question Form */}
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+        <div id="question-form" className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 scroll-mt-20">
           <h3 className="font-bold text-gray-900 mb-4">Задать вопрос кандидату</h3>
           {questionSent ? (
             <div className="bg-green-50 text-green-700 p-4 rounded-xl text-center font-medium">
@@ -142,19 +147,10 @@ export default function CandidateDetail() {
                 required
               />
               <div className="flex items-center justify-between">
-                <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={isAnonymous}
-                    onChange={e => setIsAnonymous(e.target.checked)}
-                    className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-gray-300"
-                  />
-                  Анонимно
-                </label>
                 <button
                   type="submit"
                   disabled={submitting || !questionText.trim()}
-                  className="bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white px-5 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors"
+                  className="bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white px-5 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors ml-auto"
                 >
                   {submitting ? 'Отправка...' : <><Send size={16} /> Отправить</>}
                 </button>

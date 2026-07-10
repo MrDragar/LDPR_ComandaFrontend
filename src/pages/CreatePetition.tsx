@@ -113,14 +113,16 @@ export default function CreatePetition() {
             </div>
           ) : (
             <div className="flex gap-2">
-              <label className="flex-1 flex flex-col items-center justify-center gap-2 h-24 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-xl border border-blue-200 border-dashed cursor-pointer transition-colors">
-                <Camera size={24} />
-                <span className="text-xs font-medium">Камера</span>
-                <input type="file" accept="image/*" capture="environment" className="hidden" onChange={handleImageChange} ref={fileInputRef} />
-              </label>
+              {typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0) && (
+                <label className="flex-1 flex flex-col items-center justify-center gap-2 h-24 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-xl border border-blue-200 border-dashed cursor-pointer transition-colors">
+                  <Camera size={24} />
+                  <span className="text-xs font-medium">Камера</span>
+                  <input type="file" accept="image/*" capture="environment" className="hidden" onChange={handleImageChange} ref={fileInputRef} />
+                </label>
+              )}
               <label className="flex-1 flex flex-col items-center justify-center gap-2 h-24 bg-gray-50 hover:bg-gray-100 text-gray-600 rounded-xl border border-gray-200 border-dashed cursor-pointer transition-colors">
                 <ImageIcon size={24} />
-                <span className="text-xs font-medium">Из галереи</span>
+                <span className="text-xs font-medium">{typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0) ? 'Из галереи' : 'Выбрать файл'}</span>
                 <input type="file" accept="image/*" className="hidden" onChange={handleImageChange} />
               </label>
             </div>
