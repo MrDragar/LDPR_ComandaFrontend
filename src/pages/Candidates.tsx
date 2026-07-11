@@ -30,55 +30,55 @@ export default function Candidates() {
   if (loading) {
     return (
       <div className="flex h-full w-full items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#FFC531]"></div>
       </div>
     );
   }
 
   return (
-    <div className="p-4 max-w-md mx-auto relative pb-24">
-      <div className="flex items-center justify-between mb-6 mt-2">
-        <h1 className="text-2xl font-bold text-gray-900">Кандидаты</h1>
+    <div className="h-full w-full flex flex-col relative pb-24">
+      <div className="sticky top-0 z-20 bg-[#1a2b6d]/80 backdrop-blur-xl rounded-b-[32px] border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] px-4 pt-4 pb-4 mb-6 flex items-center justify-between w-full shrink-0">
+        <h1 className="text-xl font-bold text-white tracking-tight">Кандидаты</h1>
         {isCoordinator && (
           <button 
             onClick={() => navigate('/candidates/create')}
-            className="flex items-center justify-center w-10 h-10 bg-blue-100 text-blue-600 rounded-full hover:bg-blue-200 transition-colors"
+            className="flex items-center justify-center w-10 h-10 bg-white/10 text-white rounded-full hover:bg-white/20 transition-colors border border-white/20 -mr-2"
           >
             <Plus size={24} />
           </button>
         )}
       </div>
-      <div className="space-y-4">
+      <div className="space-y-4 w-[calc(100%-2rem)] max-w-[416px] mx-auto pb-4">
         {candidates.map(candidate => (
           <div 
             key={candidate.id} 
             onClick={() => navigate(`/candidates/${candidate.id}`)}
-            className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 flex items-center cursor-pointer hover:bg-gray-50 transition-colors"
+            className="bg-[#1a2b6d]/60 backdrop-blur-md rounded-[28px] p-4 flex items-center cursor-pointer hover:bg-[#1a2b6d]/80 transition-colors shadow-lg border border-white/10"
           >
-            <div className="w-14 h-14 bg-gray-200 rounded-full flex-shrink-0 overflow-hidden mr-4 border border-gray-100 shadow-sm">
+            <div className="w-14 h-14 bg-[#081033]/50 rounded-full flex-shrink-0 overflow-hidden mr-4 border border-white/10 shadow-inner">
               {candidate.photo_url ? (
                 <img src={candidate.photo_url} alt={candidate.fio} className="w-full h-full object-cover" />
               ) : (
-                <div className="w-full h-full bg-blue-100 text-blue-500 flex items-center justify-center font-bold text-lg">
+                <div className="w-full h-full text-[#FFC531] flex items-center justify-center font-bold text-xl">
                   {candidate.fio.charAt(0)}
                 </div>
               )}
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="text-base font-bold text-gray-900 truncate">{candidate.fio}</h3>
-              <div className="flex items-center gap-1 text-sm text-gray-500 mt-1">
-                <MapPin size={12} />
+              <h3 className="text-base font-bold text-white truncate">{candidate.fio}</h3>
+              <div className="flex items-center gap-1 text-sm text-blue-200/80 mt-1">
+                <MapPin size={12} className="-ml-0.5" />
                 <span className="truncate">{candidate.region}</span>
               </div>
-              <div className="text-xs text-gray-400 mt-1">
-                В работе: {candidate.petitions_in_progress} | Решено: {candidate.petitions_completed}
+              <div className="text-xs text-blue-200/60 mt-2 font-medium flex items-center">
+                В работе: <span className="text-[#FFC531] ml-1">{candidate.petitions_in_progress}</span> <span className="mx-2 opacity-30">|</span> Решено: <span className="text-[#4ade80] ml-1">{candidate.petitions_completed}</span>
               </div>
             </div>
-            <ChevronRight className="text-gray-300 ml-2" />
+            <ChevronRight className="text-white/30 ml-2" />
           </div>
         ))}
         {candidates.length === 0 && (
-          <p className="text-center text-gray-500 py-8">Кандидатов пока нет</p>
+          <p className="text-center text-blue-200/60 py-8">Кандидатов пока нет</p>
         )}
       </div>
     </div>

@@ -77,43 +77,43 @@ export function PromptModal({ isOpen, title, placeholder, allowImage, onConfirm,
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-[100] flex items-center justify-center p-4 backdrop-blur-sm">
-      <div className="bg-white rounded-2xl w-full max-w-sm p-6 shadow-xl flex flex-col max-h-[90vh]">
-        <h3 className="text-lg font-bold text-gray-900 mb-4 shrink-0">{title}</h3>
+    <div className="fixed inset-0 bg-[#081033]/80 z-[100] flex items-center justify-center p-4 backdrop-blur-xl">
+      <div className="bg-[#1a2b6d]/90 rounded-3xl w-full max-w-sm p-6 shadow-[0_0_40px_rgba(0,0,0,0.5)] flex flex-col max-h-[90vh] border border-white/10">
+        <h3 className="text-xl font-bold text-white mb-5 shrink-0 tracking-tight">{title}</h3>
         
-        <div className="overflow-y-auto flex-1 mb-4">
+        <div className="overflow-y-auto flex-1 mb-5">
           <textarea
             autoFocus
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder={placeholder}
-            className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none min-h-[100px] resize-none mb-4"
+            className="w-full bg-[#081033]/50 border border-white/10 rounded-2xl p-4 text-sm text-white placeholder-blue-200/50 focus:ring-2 focus:ring-[#FFC531] outline-none min-h-[120px] resize-none mb-5 shadow-inner transition-colors"
           />
 
           {allowImage && (
             <div className="mb-2">
               {imagePreview ? (
-                <div className="relative w-full h-40 rounded-xl overflow-hidden border border-gray-200">
+                <div className="relative w-full h-40 rounded-2xl overflow-hidden border border-white/10 shadow-lg">
                   <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
                   <button
                     type="button"
                     onClick={clearImage}
                     disabled={uploading}
-                    className="absolute top-2 right-2 p-1.5 bg-black/50 hover:bg-black/70 text-white rounded-full backdrop-blur-sm transition-colors"
+                    className="absolute top-3 right-3 p-2 bg-[#081033]/60 hover:bg-[#081033]/80 text-white rounded-full backdrop-blur-md transition-colors border border-white/10"
                   >
                     <X size={16} />
                   </button>
                 </div>
               ) : (
-                <div className="flex gap-2">
-                  <label className="flex-1 flex flex-col items-center justify-center gap-2 h-20 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-xl border border-blue-200 border-dashed cursor-pointer transition-colors">
-                    <Camera size={20} />
-                    <span className="text-xs font-medium">Камера</span>
+                <div className="flex gap-3">
+                  <label className="flex-1 flex flex-col items-center justify-center gap-2 h-24 bg-[#1a2b6d]/40 hover:bg-[#1a2b6d]/60 text-[#FFC531] rounded-2xl border border-white/10 border-dashed cursor-pointer transition-colors shadow-inner">
+                    <Camera size={24} />
+                    <span className="text-[10px] font-bold tracking-wider uppercase">Камера</span>
                     <input type="file" accept="image/*" capture="environment" className="hidden" onChange={handleImageChange} ref={fileInputRef} />
                   </label>
-                  <label className="flex-1 flex flex-col items-center justify-center gap-2 h-20 bg-gray-50 hover:bg-gray-100 text-gray-600 rounded-xl border border-gray-200 border-dashed cursor-pointer transition-colors">
-                    <ImageIcon size={20} />
-                    <span className="text-xs font-medium">Галерея</span>
+                  <label className="flex-1 flex flex-col items-center justify-center gap-2 h-24 bg-[#1a2b6d]/40 hover:bg-[#1a2b6d]/60 text-blue-200/80 rounded-2xl border border-white/10 border-dashed cursor-pointer transition-colors shadow-inner">
+                    <ImageIcon size={24} />
+                    <span className="text-[10px] font-bold tracking-wider uppercase">Галерея</span>
                     <input type="file" accept="image/*" className="hidden" onChange={handleImageChange} />
                   </label>
                 </div>
@@ -126,16 +126,16 @@ export function PromptModal({ isOpen, title, placeholder, allowImage, onConfirm,
           <button
             onClick={onCancel}
             disabled={uploading}
-            className="flex-1 py-2.5 rounded-xl font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 transition-colors disabled:opacity-50"
+            className="flex-1 py-3.5 rounded-2xl font-bold text-white bg-white/10 hover:bg-white/20 transition-colors disabled:opacity-50 border border-white/10"
           >
             Отмена
           </button>
           <button
             onClick={handleSubmit}
             disabled={!value.trim() || uploading}
-            className="flex-1 py-2.5 rounded-xl font-medium text-white bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 transition-colors flex justify-center items-center"
+            className="flex-1 py-3.5 rounded-2xl font-bold text-[#0d1b54] bg-[#FFC531] hover:opacity-90 disabled:opacity-50 disabled:grayscale transition-all flex justify-center items-center shadow-[0_0_15px_rgba(246,211,101,0.2)] active:scale-[0.98]"
           >
-            {uploading ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> : 'Отправить'}
+            {uploading ? <div className="w-5 h-5 border-2 border-[#0d1b54] border-t-transparent rounded-full animate-spin"></div> : 'Отправить'}
           </button>
         </div>
       </div>

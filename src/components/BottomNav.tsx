@@ -12,28 +12,30 @@ export function BottomNav() {
   const isCandidate = user.role === 'Кандидат';
 
   return (
-    <div className="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-200 safe-area-bottom z-50">
-      <nav className="flex items-center justify-around h-16">
+    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[416px] z-50">
+      <div className="bg-[#1a2b6d]/80 backdrop-blur-xl rounded-[24px] border border-white/10 safe-area-bottom shadow-2xl p-1.5 overflow-hidden">
+        <nav className="flex items-center justify-around h-[68px] gap-1">
         {isCoordinator && (
           <>
-            <NavItem to="/" icon={<Home className="w-6 h-6" />} label="Главная" />
-            <NavItem to="/profile" icon={<User className="w-6 h-6" />} label="Профиль" />
+            <NavItem to="/" icon={<Home className="w-6 h-6" />} label="ГЛАВНАЯ" />
+            <NavItem to="/profile" icon={<User className="w-6 h-6" />} label="ПРОФИЛЬ" />
           </>
         )}
         {isCandidate && (
           <>
-            <NavItem to="/" icon={<Home className="w-6 h-6" />} label="Главная" />
-            <NavItem to="/profile" icon={<User className="w-6 h-6" />} label="Профиль" />
+            <NavItem to="/" icon={<Home className="w-6 h-6" />} label="ГЛАВНАЯ" />
+            <NavItem to="/profile" icon={<User className="w-6 h-6" />} label="ПРОФИЛЬ" />
           </>
         )}
         {!isCoordinator && !isCandidate && (
           <>
-            <NavItem to="/" icon={<Home className="w-6 h-6" />} label="Главная" />
-            <NavItem to="/candidates" icon={<Users className="w-6 h-6" />} label="Кандидаты" />
-            <NavItem to="/profile" icon={<User className="w-6 h-6" />} label="Профиль" />
+            <NavItem to="/" icon={<Home className="w-6 h-6" />} label="ГЛАВНАЯ" />
+            <NavItem to="/candidates" icon={<Users className="w-6 h-6" />} label="КАНДИДАТЫ" />
+            <NavItem to="/profile" icon={<User className="w-6 h-6" />} label="ПРОФИЛЬ" />
           </>
         )}
       </nav>
+      </div>
     </div>
   );
 }
@@ -44,13 +46,13 @@ function NavItem({ to, icon, label }: { to: string; icon: ReactNode; label: stri
       to={to}
       className={({ isActive }) =>
         clsx(
-          'flex flex-col items-center justify-center w-full h-full space-y-1',
-          isActive ? 'text-blue-600' : 'text-gray-500 hover:text-gray-900'
+          'flex flex-col items-center justify-center w-full h-full rounded-[18px] transition-all',
+          isActive ? 'bg-[#FFC531] text-[#0d1b54]' : 'text-gray-400 hover:text-white'
         )
       }
     >
-      {icon}
-      <span className="text-[10px] font-medium">{label}</span>
+      <div className="mb-1">{icon}</div>
+      <span className="text-[10px] font-bold tracking-wider">{label}</span>
     </NavLink>
   );
 }

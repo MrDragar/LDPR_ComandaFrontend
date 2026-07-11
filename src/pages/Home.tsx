@@ -13,9 +13,9 @@ export default function Home() {
   const isCandidate = user.role === 'Кандидат';
 
   return (
-    <div className="flex flex-col h-full bg-gray-50 overflow-y-auto">
-      <div className="bg-white border-b border-gray-200 p-4 sticky top-0 z-10 shadow-sm">
-        <h1 className="text-xl font-bold text-gray-900">Главная</h1>
+    <div className="flex flex-col h-full overflow-y-auto pb-8">
+      <div className="sticky top-0 z-20 bg-[#1a2b6d]/80 backdrop-blur-xl rounded-b-[32px] border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] h-16 px-6 flex items-center mb-4">
+        <h1 className="text-2xl font-bold tracking-tight text-white leading-none">Главная</h1>
       </div>
 
       <div className="p-4 space-y-4 max-w-md mx-auto w-full">
@@ -25,22 +25,19 @@ export default function Home() {
             <ActionCard
               title="Создать петицию"
               description="Предложите свою инициативу для решения проблемы"
-              icon={<PlusCircle size={28} />}
-              color="blue"
+              icon={<PlusCircle size={28} className="text-[#FFC531]" />}
               onClick={() => navigate('/create')}
             />
             <ActionCard
               title="Поддержать петиции"
               description="Оценивайте инициативы других пользователей"
-              icon={<ThumbsUp size={28} />}
-              color="green"
+              icon={<ThumbsUp size={28} className="text-[#FFC531]" />}
               onClick={() => navigate('/feed')}
             />
             <ActionCard
               title="Сравнение петиций"
               description="Помогите нам выбрать наиболее важную проблему"
-              icon={<Swords size={28} />}
-              color="yellow"
+              icon={<Swords size={28} className="text-[#FFC531]" />}
               onClick={() => navigate('/battle')}
             />
           </div>
@@ -52,22 +49,19 @@ export default function Home() {
             <ActionCard
               title="Новые петиции"
               description="Свободные петиции, ожидающие решения"
-              icon={<PlusCircle size={28} />}
-              color="blue"
+              icon={<PlusCircle size={28} className="text-[#FFC531]" />}
               onClick={() => navigate('/cabinet/available')}
             />
             <ActionCard
               title="В работе"
               description="Петиции, которые вы взяли в работу"
-              icon={<ListTodo size={28} />}
-              color="green"
+              icon={<ListTodo size={28} className="text-[#FFC531]" />}
               onClick={() => navigate('/cabinet/in_progress')}
             />
             <ActionCard
               title="Вопросы избирателей"
               description="Отвечайте на вопросы жителей вашего региона"
-              icon={<MessageCircle size={28} />}
-              color="yellow"
+              icon={<MessageCircle size={28} className="text-[#FFC531]" />}
               onClick={() => navigate('/cabinet/questions')}
             />
           </div>
@@ -79,22 +73,19 @@ export default function Home() {
             <ActionCard
               title="Модерация"
               description="Проверка новых петиций от пользователей"
-              icon={<ShieldCheck size={28} />}
-              color="red"
+              icon={<ShieldCheck size={28} className="text-[#FFC531]" />}
               onClick={() => navigate('/moderation')}
             />
             <ActionCard
               title="Список кандидатов"
               description="Просмотр и добавление новых кандидатов"
-              icon={<Users size={28} />}
-              color="blue"
+              icon={<Users size={28} className="text-[#FFC531]" />}
               onClick={() => navigate('/candidates')}
             />
             <ActionCard
               title="Создать петицию"
               description="Создание федеральной или региональной инициативы"
-              icon={<PlusCircle size={28} />}
-              color="green"
+              icon={<PlusCircle size={28} className="text-[#FFC531]" />}
               onClick={() => navigate('/create')}
             />
           </div>
@@ -104,26 +95,18 @@ export default function Home() {
   );
 }
 
-function ActionCard({ title, description, icon, color, onClick }: { title: string, description: string, icon: React.ReactNode, color: 'blue' | 'green' | 'yellow' | 'red' | 'gray', onClick: () => void }) {
-  const colorStyles = {
-    blue: 'bg-blue-50 text-blue-600 border-blue-100 hover:border-blue-300',
-    green: 'bg-green-50 text-green-600 border-green-100 hover:border-green-300',
-    yellow: 'bg-yellow-50 text-yellow-600 border-yellow-100 hover:border-yellow-300',
-    red: 'bg-red-50 text-red-600 border-red-100 hover:border-red-300',
-    gray: 'bg-gray-50 text-gray-600 border-gray-100 hover:border-gray-300'
-  };
-
+function ActionCard({ title, description, icon, onClick }: { title: string, description: string, icon: React.ReactNode, onClick: () => void }) {
   return (
     <div 
       onClick={onClick}
-      className={`rounded-2xl p-5 border cursor-pointer transition-all active:scale-95 flex items-center gap-4 ${colorStyles[color]}`}
+      className="rounded-3xl p-5 bg-[#1a2b6d]/60 backdrop-blur-md border border-white/10 cursor-pointer transition-all active:scale-95 hover:bg-[#1a2b6d]/80 flex items-center gap-4 shadow-lg"
     >
-      <div className="flex-shrink-0 bg-white p-3 rounded-xl shadow-sm">
+      <div className="flex-shrink-0 bg-[#081033]/50 p-4 rounded-2xl border border-white/5 shadow-inner">
         {icon}
       </div>
       <div>
-        <h3 className="font-bold text-gray-900 mb-1">{title}</h3>
-        <p className="text-xs text-gray-600 leading-tight">{description}</p>
+        <h3 className="font-bold text-white mb-1 text-lg">{title}</h3>
+        <p className="text-sm text-blue-200/80 leading-tight">{description}</p>
       </div>
     </div>
   );

@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { apiCall } from '../api/client';
-import { MessageSquare, CheckCircle, ListTodo, CheckSquare } from 'lucide-react';
+import { MessageSquare, CheckCircle, ListTodo, CheckSquare, ArrowLeft } from 'lucide-react';
 import { PromptModal } from '../components/PromptModal';
 import clsx from 'clsx';
 import { Petition } from '../types';
 import { PetitionModal } from '../components/PetitionModal';
 
 export default function CabinetInProgress() {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'in_progress' | 'completed'>('in_progress');
   const [petitions, setPetitions] = useState<Petition[]>([]);
   const [loading, setLoading] = useState(true);
@@ -57,14 +59,19 @@ export default function CabinetInProgress() {
   };
 
   return (
-    <div className="flex flex-col h-full bg-gray-50 pb-24">
-      <div className="bg-white px-4 pt-4">
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Задачи</h1>
-        <div className="flex border-b border-gray-200">
+    <div className="flex flex-col h-full pb-24">
+      <div className="sticky top-0 z-20 bg-[#1a2b6d]/80 backdrop-blur-xl rounded-b-[32px] border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] px-4 pt-4 pb-0 mb-6 w-full">
+        <div className="flex items-center mb-2">
+          <button onClick={() => navigate(-1)} className="p-2 -ml-2 mr-2 text-white hover:bg-white/10 rounded-full transition-colors">
+            <ArrowLeft size={24} />
+          </button>
+          <h1 className="text-xl font-bold text-white">Задачи</h1>
+        </div>
+        <div className="flex">
           <button
             className={clsx(
-              'flex-1 py-3 text-sm font-medium border-b-2 transition-colors flex justify-center items-center gap-2',
-              activeTab === 'in_progress' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500'
+              'flex-1 py-3 text-sm font-bold border-b-2 transition-colors flex justify-center items-center gap-2',
+              activeTab === 'in_progress' ? 'border-[#FFC531] text-[#FFC531]' : 'border-transparent text-blue-200/60 hover:text-white'
             )}
             onClick={() => setActiveTab('in_progress')}
           >
@@ -73,8 +80,8 @@ export default function CabinetInProgress() {
           </button>
           <button
             className={clsx(
-              'flex-1 py-3 text-sm font-medium border-b-2 transition-colors flex justify-center items-center gap-2',
-              activeTab === 'completed' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500'
+              'flex-1 py-3 text-sm font-bold border-b-2 transition-colors flex justify-center items-center gap-2',
+              activeTab === 'completed' ? 'border-[#FFC531] text-[#FFC531]' : 'border-transparent text-blue-200/60 hover:text-white'
             )}
             onClick={() => setActiveTab('completed')}
           >
@@ -87,18 +94,18 @@ export default function CabinetInProgress() {
       <div className="p-4 flex-1 overflow-y-auto">
         {loading ? (
           <div className="flex h-32 w-full items-center justify-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#FFC531]"></div>
           </div>
         ) : petitions.length === 0 ? (
-          <p className="text-center text-gray-500 py-8">
+          <p className="text-center text-blue-200/80 py-8">
             {activeTab === 'in_progress' ? 'Нет петиций в работе' : 'Нет решенных петиций'}
           </p>
         ) : (
           <div className="space-y-4">
             {petitions.map(p => (
-              <div key={p.id} className="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+              <div key={p.id} className="bg-[#1a2b6d]/60 backdrop-blur-md rounded-2xl shadow-lg border border-white/10 p-5">
                 <h3 
-                  className="font-bold text-gray-900 mb-4 cursor-pointer hover:text-blue-600 transition-colors"
+                  className="font-bold text-white mb-5 cursor-pointer hover:text-[#FFC531] transition-colors line-clamp-2"
                   onClick={async () => {
                     try {
                       const fullPetition = await apiCall<Petition>(`/petitions/${p.id}`);
@@ -112,16 +119,16 @@ export default function CabinetInProgress() {
                   {p.title}
                 </h3>
                 {activeTab === 'in_progress' && (
-                  <div className="flex gap-2">
+                  <div className="flex gap-3">
                     <button 
                       onClick={() => setPromptState({ id: p.id, type: 'progress' })}
-                      className="flex-1 bg-gray-50 hover:bg-gray-100 text-gray-700 py-2 rounded-lg text-sm font-medium flex justify-center items-center gap-1 transition-colors"
+                      className="flex-1 bg-white/10 hover:bg-white/20 text-white py-2.5 rounded-xl text-sm font-bold flex justify-center items-center gap-2 transition-colors border border-white/10 active:scale-[0.98]"
                     >
                       <MessageSquare size={16} /> Обновить
                     </button>
                     <button 
                       onClick={() => setPromptState({ id: p.id, type: 'complete' })}
-                      className="flex-1 bg-green-50 hover:bg-green-100 text-green-700 py-2 rounded-lg text-sm font-medium flex justify-center items-center gap-1 transition-colors"
+                      className="flex-1 bg-[#4ade80]/10 hover:bg-[#4ade80]/20 text-[#4ade80] py-2.5 rounded-xl text-sm font-bold flex justify-center items-center gap-2 transition-colors border border-[#4ade80]/20 active:scale-[0.98]"
                     >
                       <CheckCircle size={16} /> Завершить
                     </button>

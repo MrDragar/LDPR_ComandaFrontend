@@ -1,6 +1,6 @@
 import React, { forwardRef, useImperativeHandle } from "react";
 import { motion, useAnimation, PanInfo, useMotionValue, useTransform } from 'motion/react';
-import { Image as ImageIcon, MapPin, Share2, Loader2 } from 'lucide-react';
+import { Image as ImageIcon, MapPin, Info, Loader2 } from 'lucide-react';
 import { CSSProperties, useState } from 'react';
 import { Petition } from '../types';
 import { SCOPE_LABELS, STATUS_LABELS } from '../utils/format';
@@ -92,16 +92,15 @@ export const SwipeCard = forwardRef<SwipeCardHandle, SwipeCardProps>(({ petition
       drag="x"
       dragConstraints={{ left: 0, right: 0 }}
       onDragEnd={handleDragEnd}
-      onClick={() => onTitleClick?.(petition)}
       animate={controls}
-      style={{ x, rotate, touchAction: 'none', ...style }}
-      className="absolute inset-0 w-full h-full bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col cursor-grab active:cursor-grabbing border border-gray-100"
+      style={{ x, rotate, touchAction: 'pan-y', ...style }}
+      className="w-full h-full bg-[#1a2b6d]/60 backdrop-blur-md rounded-3xl shadow-xl overflow-hidden flex flex-col cursor-grab active:cursor-grabbing border border-white/10"
     >
-      <div className="relative w-full h-1/2 sm:h-64 bg-gray-100 shrink-0">
+      <div className="relative w-full h-[250px] bg-[#081033]/50 shrink-0">
         {petition.image_url ? (
           <img src={petition.image_url} alt="" className="absolute inset-0 w-full h-full object-cover pointer-events-none" />
         ) : (
-          <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center text-gray-300">
+          <div className="absolute inset-0 w-full h-full flex flex-col items-center justify-center text-blue-200/30">
             <ImageIcon size={64} strokeWidth={1} />
           </div>
         )}
@@ -109,59 +108,58 @@ export const SwipeCard = forwardRef<SwipeCardHandle, SwipeCardProps>(({ petition
         {/* Top actions */}
         <div className="absolute top-4 right-4 pointer-events-auto">
           <button
-            onClick={handleShare}
-            disabled={sharing}
-            className="w-10 h-10 bg-black/30 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-black/50 transition-colors disabled:opacity-50 border border-white/10"
-            title="Поделиться"
+            onClick={(e) => { e.stopPropagation(); onTitleClick?.(petition); }}
+            className="w-10 h-10 bg-black/30 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-black/50 transition-colors border border-white/10"
+            title="Подробнее"
           >
-            {sharing ? <Loader2 size={18} className="animate-spin" /> : <Share2 size={18} />}
+            <Info size={18} />
           </button>
         </div>
 
         <motion.div 
           style={{ opacity: nopeOpacity }} 
-          className="absolute top-6 right-6 border-4 border-red-500 text-red-500 font-black text-2xl uppercase tracking-widest px-4 py-1 rounded-xl rotate-12 pointer-events-none"
+          className="absolute top-6 right-6 border-4 border-[#ff6b6b] text-[#ff6b6b] font-black text-2xl uppercase tracking-widest px-4 py-1 rounded-xl rotate-12 pointer-events-none"
         >
-          Отклонено
+          Пропущено
         </motion.div>
         
         <motion.div 
           style={{ opacity: likeOpacity }} 
-          className="absolute top-6 left-6 border-4 border-green-500 text-green-500 font-black text-2xl uppercase tracking-widest px-4 py-1 rounded-xl -rotate-12 pointer-events-none"
+          className="absolute top-6 left-6 border-4 border-[#4ade80] text-[#4ade80] font-black text-2xl uppercase tracking-widest px-4 py-1 rounded-xl -rotate-12 pointer-events-none"
         >
-          Поддержано
+          Принято
         </motion.div>
       </div>
 
-      <div className="p-5 flex flex-col flex-1 pointer-events-auto overflow-hidden">
+      <div className="p-5 flex flex-col flex-1 pointer-events-auto">
         <div className="flex flex-wrap items-center gap-2 mb-3">
-          <span className="uppercase text-[10px] font-bold text-white bg-blue-600 px-3 py-1 rounded-full tracking-wider shadow-sm">
+          <span className="uppercase text-[10px] font-bold text-[#0d1b54] bg-[#FFC531] px-3 py-1 rounded-full tracking-wider shadow-sm">
             {SCOPE_LABELS[petition.scope] || petition.scope}
           </span>
           {petition.status && (
-            <span className="uppercase text-[10px] font-bold text-gray-700 bg-gray-100 px-3 py-1 rounded-full tracking-wider">
+            <span className="uppercase text-[10px] font-bold text-white bg-white/10 border border-white/10 px-3 py-1 rounded-full tracking-wider">
               {STATUS_LABELS[petition.status] || petition.status}
             </span>
           )}
         </div>
         
         <h2 
-          className="text-xl font-bold mb-2 leading-tight text-gray-900 transition-colors line-clamp-2"
+          className="text-xl font-bold mb-2 leading-tight text-white transition-colors"
         >
           {petition.title}
         </h2>
         
-        <p className="text-gray-600 line-clamp-4 text-sm leading-relaxed mb-4">
+        <p className="text-blue-200/80 text-sm leading-relaxed mb-4">
           {petition.description}
         </p>
         
-        <div className="flex items-center justify-between text-xs font-medium text-gray-500 border-t border-gray-100 pt-4 mt-auto">
+        <div className="flex items-center justify-between text-xs font-medium text-blue-200/60 border-t border-white/10 pt-4 mt-auto">
           <div className="flex items-center gap-2">
-            <div className="w-2.5 h-2.5 rounded-full bg-green-500 shadow-sm"></div>
-            <span>{petition.support_count} поддержали</span>
+            <div className="w-2.5 h-2.5 rounded-full bg-[#4ade80] shadow-[0_0_8px_rgba(74,222,128,0.6)]"></div>
+            <span><span className="text-white font-bold">{petition.support_count}</span> поддержали</span>
           </div>
           {petition.region && (
-            <div className="flex items-center gap-1 bg-gray-50 px-2 py-1 rounded-md">
+            <div className="flex items-center gap-1 bg-white/10 px-2 py-1 rounded-md border border-white/5">
               <MapPin size={12} />
               <span>{petition.region}</span>
             </div>

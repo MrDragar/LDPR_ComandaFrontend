@@ -50,8 +50,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+      <div className="min-h-[100dvh] flex items-center justify-center bg-gradient-to-br from-[#11236B] via-[#0d1b54] to-[#081033]">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#FFC531]"></div>
       </div>
     );
   }
@@ -73,24 +73,24 @@ function AuthErrorScreen({ error }: { error: { status: number, platform: string 
 
   if (isNotMiniApp) {
     return (
-      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-20 h-20 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-6">
+      <div className="min-h-[100dvh] bg-gradient-to-br from-[#11236B] via-[#0d1b54] to-[#081033] flex flex-col items-center justify-center p-6 text-center">
+        <div className="w-20 h-20 bg-white/10 text-white rounded-full flex items-center justify-center mb-6 backdrop-blur-md border border-white/20">
           <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
           </svg>
         </div>
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Откройте через бота</h1>
-        <p className="text-gray-600 mb-8 max-w-sm">
+        <h1 className="text-2xl font-bold text-white mb-2">Откройте через бота</h1>
+        <p className="text-blue-200/80 mb-8 max-w-sm">
           Это приложение работает только внутри мессенджеров. Пожалуйста, откройте его через одного из наших ботов:
         </p>
         <div className="flex flex-col w-full max-w-xs gap-3">
-          <a href="https://t.me/Komanda_LDPR_bot" target="_blank" rel="noreferrer" className="w-full py-3 px-4 bg-[#0088cc] hover:bg-[#0077b3] text-white rounded-xl font-medium transition-colors">
+          <a href="https://t.me/Komanda_LDPR_bot" target="_blank" rel="noreferrer" className="w-full py-3 px-4 bg-[#0088cc] hover:bg-[#0077b3] text-white rounded-xl font-medium transition-colors border border-white/10 shadow-lg">
             Открыть в Telegram
           </a>
-          <a href="https://vk.com/write-238472942" target="_blank" rel="noreferrer" className="w-full py-3 px-4 bg-[#0077FF] hover:bg-[#0066cc] text-white rounded-xl font-medium transition-colors">
+          <a href="https://vk.com/write-238472942" target="_blank" rel="noreferrer" className="w-full py-3 px-4 bg-[#0077FF] hover:bg-[#0066cc] text-white rounded-xl font-medium transition-colors border border-white/10 shadow-lg">
             Открыть ВКонтакте
           </a>
-          <a href="https://max.ru/id7708195631_bot" target="_blank" rel="noreferrer" className="w-full py-3 px-4 bg-gray-900 hover:bg-black text-white rounded-xl font-medium transition-colors">
+          <a href="https://max.ru/id7708195631_bot" target="_blank" rel="noreferrer" className="w-full py-3 px-4 bg-[#1a2b6d]/60 backdrop-blur-md hover:bg-[#1a2b6d]/80 text-white rounded-xl font-medium transition-colors border border-white/10 shadow-lg">
             Открыть в MAX
           </a>
         </div>
@@ -103,17 +103,17 @@ function AuthErrorScreen({ error }: { error: { status: number, platform: string 
     const link = error.platform === 'tg' ? 'https://t.me/Komanda_LDPR_bot' : error.platform === 'vk' ? 'https://vk.com/write-238472942' : error.platform === 'max' ? 'https://max.ru/id7708195631_bot' : '#';
     
     return (
-      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-20 h-20 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center mb-6">
+      <div className="min-h-[100dvh] bg-gradient-to-br from-[#11236B] via-[#0d1b54] to-[#081033] flex flex-col items-center justify-center p-6 text-center">
+        <div className="w-20 h-20 bg-[#FFC531]/10 text-[#FFC531] rounded-full flex items-center justify-center mb-6 backdrop-blur-md border border-[#FFC531]/20 shadow-[0_0_15px_rgba(246,211,101,0.2)]">
           <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
           </svg>
         </div>
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Требуется регистрация</h1>
-        <p className="text-gray-600 mb-8 max-w-sm">
+        <h1 className="text-2xl font-bold text-white mb-2">Требуется регистрация</h1>
+        <p className="text-blue-200/80 mb-8 max-w-sm">
           Кажется, вы еще не зарегистрированы. Пожалуйста, пройдите короткую регистрацию в {platformName}, чтобы продолжить.
         </p>
-        <a href={link} target="_blank" rel="noreferrer" className="w-full max-w-xs py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium transition-colors">
+        <a href={link} target="_blank" rel="noreferrer" className="w-full max-w-xs py-3.5 px-4 bg-[#FFC531] hover:opacity-90 text-[#0d1b54] rounded-2xl font-bold transition-colors shadow-[0_0_15px_rgba(246,211,101,0.2)] active:scale-[0.98]">
           Перейти к регистрации
         </a>
       </div>
@@ -121,22 +121,22 @@ function AuthErrorScreen({ error }: { error: { status: number, platform: string 
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-6 text-center">
-      <div className="w-20 h-20 bg-red-100 text-red-600 rounded-full flex items-center justify-center mb-6">
+    <div className="min-h-[100dvh] bg-gradient-to-br from-[#11236B] via-[#0d1b54] to-[#081033] flex flex-col items-center justify-center p-6 text-center">
+      <div className="w-20 h-20 bg-[#ff6b6b]/10 text-[#ff6b6b] rounded-full flex items-center justify-center mb-6 backdrop-blur-md border border-[#ff6b6b]/20 shadow-[0_0_15px_rgba(255,107,107,0.2)]">
         <svg className="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
       </div>
-      <h1 className="text-2xl font-bold text-gray-900 mb-2">Ошибка авторизации</h1>
-      <p className="text-gray-600 mb-2 max-w-sm">
+      <h1 className="text-2xl font-bold text-white mb-2">Ошибка авторизации</h1>
+      <p className="text-blue-200/80 mb-2 max-w-sm">
         Произошла ошибка при попытке входа. Попробуйте обновить страницу.
       </p>
-      <p className="text-sm text-gray-400 mb-8">
+      <p className="text-sm text-blue-200/40 mb-8">
         Код ошибки: {error.status} {error.message ? `- ${error.message}` : ''}
       </p>
       <button 
         onClick={() => window.location.reload()}
-        className="w-full max-w-xs py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium transition-colors"
+        className="w-full max-w-xs py-3.5 px-4 bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-2xl font-bold transition-colors shadow-lg active:scale-[0.98]"
       >
         Обновить страницу
       </button>

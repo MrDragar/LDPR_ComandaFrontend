@@ -51,78 +51,72 @@ export default function CandidateDetail() {
   if (loading) {
     return (
       <div className="flex h-full w-full items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#FFC531]"></div>
       </div>
     );
   }
 
   if (!candidate) {
-    return <div className="p-4 text-center text-gray-500">Кандидат не найден</div>;
+    return <div className="p-4 text-center text-blue-200">Кандидат не найден</div>;
   }
 
   return (
-    <div className="flex flex-col h-full bg-gray-50 overflow-y-auto">
-      <div className="sticky top-0 bg-white border-b border-gray-200 p-4 flex items-center z-10">
-        <button onClick={() => navigate(-1)} className="p-2 -ml-2 text-gray-600 hover:bg-gray-100 rounded-full transition-colors">
+    <div className="flex flex-col h-full overflow-y-auto">
+      <div className="sticky top-0 z-20 bg-[#1a2b6d]/80 backdrop-blur-xl rounded-b-[32px] border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] p-4 flex items-center shrink-0 w-full mb-4">
+        <button onClick={() => navigate(-1)} className="p-2 -ml-2 mr-2 text-white hover:bg-white/10 rounded-full transition-colors">
           <ArrowLeft size={24} />
         </button>
-        <h1 className="ml-2 text-lg font-bold text-gray-900 truncate">Профиль кандидата</h1>
+        <h1 className="text-lg font-bold text-white truncate">Профиль кандидата</h1>
       </div>
 
-      <div className="p-4 max-w-md mx-auto w-full space-y-6 pb-24">
+      <div className="p-4 max-w-md mx-auto w-full space-y-4 pb-24">
         {/* Profile Card */}
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex flex-col items-center text-center">
-          <div className="w-24 h-24 bg-blue-100 rounded-full flex-shrink-0 overflow-hidden mb-4 border-4 border-white shadow-md">
+        <div className="bg-[#1a2b6d]/60 backdrop-blur-md rounded-3xl shadow-lg border border-white/10 p-6 flex flex-col items-center text-center">
+          <div className="w-24 h-24 bg-[#081033]/50 rounded-full flex-shrink-0 overflow-hidden mb-4 border-2 border-white shadow-md">
             {candidate.photo_url ? (
               <img src={candidate.photo_url} alt={candidate.fio} className="w-full h-full object-cover" />
             ) : (
-              <div className="w-full h-full text-blue-500 flex items-center justify-center font-bold text-3xl">
+              <div className="w-full h-full text-[#FFC531] flex items-center justify-center font-bold text-4xl">
                 {candidate.fio.charAt(0)}
               </div>
             )}
           </div>
-          <h2 className="text-xl font-bold text-gray-900 mb-1">{candidate.fio}</h2>
-          <div className="flex items-center gap-1 text-sm text-gray-500 mb-4">
+          <h2 className="text-xl font-bold text-white mb-1">{candidate.fio}</h2>
+          <div className="flex items-center gap-1 text-sm text-blue-200/80 mb-6">
             <MapPin size={14} />
             <span>{candidate.region}</span>
           </div>
-          <div className="flex gap-4 w-full pt-4 border-t border-gray-100">
+          <div className="flex gap-4 w-full pt-4 border-t border-white/10">
             <div className="flex-1">
-              <div className="text-2xl font-bold text-blue-600">
+              <div className="text-2xl font-bold text-[#FFC531]">
                 {Array.isArray(candidate.petitions_in_progress) ? candidate.petitions_in_progress.length : candidate.petitions_in_progress || 0}
               </div>
-              <div className="text-xs text-gray-500 uppercase font-medium">В работе</div>
+              <div className="text-xs text-blue-200/80 uppercase font-medium mt-1">В работе</div>
             </div>
-            <div className="w-px bg-gray-100" />
+            <div className="w-px bg-white/10" />
             <div className="flex-1">
-              <div className="text-2xl font-bold text-green-600">
+              <div className="text-2xl font-bold text-[#4ade80]">
                 {Array.isArray(candidate.petitions_completed) ? candidate.petitions_completed.length : candidate.petitions_completed || 0}
               </div>
-              <div className="text-xs text-gray-500 uppercase font-medium">Решено</div>
+              <div className="text-xs text-blue-200/80 uppercase font-medium mt-1">Решено</div>
             </div>
           </div>
-          <button 
-             onClick={() => document.getElementById('question-form')?.scrollIntoView({ behavior: 'smooth' })}
-             className="mt-6 w-full bg-blue-50 text-blue-600 hover:bg-blue-100 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center transition-colors"
-          >
-             Задать вопрос
-          </button>
         </div>
 
         {/* Bio & Topics */}
         {candidate.bio && (
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-            <h3 className="font-bold text-gray-900 mb-2">О себе</h3>
-            <p className="text-gray-600 text-sm leading-relaxed whitespace-pre-wrap">{candidate.bio}</p>
+          <div className="bg-[#1a2b6d]/60 backdrop-blur-md rounded-3xl shadow-lg border border-white/10 p-5">
+            <h3 className="font-bold text-white mb-2">О себе</h3>
+            <p className="text-blue-200/80 text-sm leading-relaxed whitespace-pre-wrap">{candidate.bio}</p>
           </div>
         )}
 
         {candidate.topics && candidate.topics.length > 0 && (
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-            <h3 className="font-bold text-gray-900 mb-3">Основные темы</h3>
+          <div className="bg-[#1a2b6d]/60 backdrop-blur-md rounded-3xl shadow-lg border border-white/10 p-5">
+            <h3 className="font-bold text-white mb-3">Основные темы</h3>
             <div className="flex flex-wrap gap-2">
               {candidate.topics.map((topic, i) => (
-                <span key={i} className="bg-blue-50 text-blue-700 px-3 py-1 rounded-lg text-xs font-medium border border-blue-100">
+                <span key={i} className="bg-white/10 text-blue-200 px-4 py-1.5 rounded-full text-xs font-medium border border-white/10">
                   {topic}
                 </span>
               ))}
@@ -131,10 +125,10 @@ export default function CandidateDetail() {
         )}
 
         {/* Question Form */}
-        <div id="question-form" className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 scroll-mt-20">
-          <h3 className="font-bold text-gray-900 mb-4">Задать вопрос кандидату</h3>
+        <div id="question-form" className="bg-[#1a2b6d]/60 backdrop-blur-md rounded-3xl shadow-lg border border-white/10 p-5 scroll-mt-20">
+          <h3 className="font-bold text-white mb-4">Задать вопрос кандидату</h3>
           {questionSent ? (
-            <div className="bg-green-50 text-green-700 p-4 rounded-xl text-center font-medium">
+            <div className="bg-[#4ade80]/20 border border-[#4ade80]/30 text-[#4ade80] p-4 rounded-2xl text-center font-medium">
               Ваш вопрос успешно отправлен!
             </div>
           ) : (
@@ -143,14 +137,14 @@ export default function CandidateDetail() {
                 value={questionText}
                 onChange={e => setQuestionText(e.target.value)}
                 placeholder="Опишите вашу проблему или задайте вопрос..."
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[100px] resize-none"
+                className="w-full bg-[#081033]/50 border border-white/10 rounded-2xl p-4 text-sm text-white placeholder-blue-200/50 focus:outline-none focus:border-[#FFC531] min-h-[120px] resize-none transition-colors"
                 required
               />
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-end">
                 <button
                   type="submit"
                   disabled={submitting || !questionText.trim()}
-                  className="bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 text-white px-5 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors ml-auto"
+                  className="bg-[#FFC531] hover:opacity-90 disabled:opacity-50 disabled:grayscale text-[#0d1b54] px-6 py-2.5 rounded-full text-sm font-bold flex items-center gap-2 transition-all"
                 >
                   {submitting ? 'Отправка...' : <><Send size={16} /> Отправить</>}
                 </button>
